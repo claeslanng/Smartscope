@@ -24,7 +24,7 @@ The product page is https://claeslanng.shop/smartscope/ (repo `claeslanng/claesl
   solid where busy, never thinner than a clean line, smooth edges. The owner cares about
   this; don't go back to 1 px bars.
 - **Soft fill** (Settings, next to the theme; `softFill`, off by default): the envelope is
-  filled at `UISettings::softFillAlpha` (60 %) with a full-color outline, so loud, busy
+  filled at `UISettings::softFillAlpha` (55 %) with a thin full-color outline, from one envelope column per 2 px (per physical pixel the outline hatches the whole shape and hides the see-through body), so loud, busy
   mixes don't turn into a solid block. The owner liked this look in his TikTok/YouTube
   videos. It only changes the envelope; zoomed-in sample lines look the same.
 - **Red 0 dB markers** at the top edge where the raw signal goes above 0 dBFS.

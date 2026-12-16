@@ -45,7 +45,7 @@ namespace UISettings
     inline const juce::Identifier scopeOnlyKey  { "scopeOnly" };
     inline const juce::Identifier softFillKey   { "softFill" };   // see-through fill with a crisp outline
 
-    inline constexpr float softFillAlpha = 0.6f;   // fill opacity of the Soft fill look
+    inline constexpr float softFillAlpha = 0.55f;   // fill opacity of the Soft fill look
 
     inline juce::Colour readColour (const juce::ValueTree& ui, const juce::Identifier& key, juce::Colour fallback)
     {

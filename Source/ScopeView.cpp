@@ -713,7 +713,10 @@ void ScopeView::drawTrace (juce::Graphics& g, const std::vector<float>& d, juce:
     const double visS   = viewSpan * n;
 
     const float pixelScale = juce::jmax (1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-    const int cols = juce::jmax (1, (int) std::ceil (area.getWidth() * pixelScale));
+    // Soft fill uses one column per 2 px: the outline then follows the waveform's peaks
+    // instead of hatching the whole shape, and the see-through body shows.
+    const int cols = juce::jmax (1, (int) std::ceil (softFill ? area.getWidth() * 0.5f
+                                                               : area.getWidth() * pixelScale));
     const double spc = visS / (double) cols;
 
     juce::Path p;
@@ -788,7 +791,7 @@ void ScopeView::drawTrace (juce::Graphics& g, const std::vector<float>& d, juce:
         g.setColour (colour.withMultipliedAlpha (UISettings::softFillAlpha));
         g.fillPath (p);
         g.setColour (colour);
-        g.strokePath (p, juce::PathStrokeType (lineWidth * 0.8f, juce::PathStrokeType::curved,
+        g.strokePath (p, juce::PathStrokeType (lineWidth * 0.75f, juce::PathStrokeType::curved,
                                                juce::PathStrokeType::rounded));
     }
     else
