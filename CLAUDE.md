@@ -114,7 +114,7 @@ and if the UI changed, rerender the screenshots (see Screenshots).
 
 ## Screenshots (README and product page)
 
-All of them are rendered, not captured (since 1.2.0), so they never need a hand capture
+All of them are rendered, not captured (since 1.2.0; settings rerendered for 1.3.0), so they never need a hand capture
 for a release. After a UI change, rerender and publish both:
 
 ```bash
