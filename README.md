@@ -104,6 +104,7 @@ The gear button opens **Settings**:
 - Color picker, hex code (#RRGGBB) and opacity for each layer and for the Hold trace. Every layer starts at 100% opacity.
 - **Random colors** (the dice): new colors for sidechains 1–3, spread around the color wheel and bright enough to read on the current theme. Click again for another set; **Reset colors** goes back to the defaults.
 - Display options: hover readout, play cursor, 0 dB markers, main layer on top.
+- **Soft fill** (next to the theme): a see-through waveform with a crisp outline, easier to read on loud, busy mixes.
 
 <p align="center">
   <img src="docs/images/settings.png" width="822" alt="Settings: a color, hex code, opacity and show toggle for each layer, random and reset colors, the theme, display options and About">

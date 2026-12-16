@@ -106,7 +106,7 @@ private:
 
     void drawGrid (juce::Graphics&, juce::Rectangle<float> trace, juce::Rectangle<float> ruler);
     void drawTrace (juce::Graphics&, const std::vector<float>& d, juce::Rectangle<float> area,
-                    juce::Colour colour, float gain, float lineWidth, float glow);
+                    juce::Colour colour, float gain, float lineWidth, float glow, bool softFill = false);
     void drawClipMarkers (juce::Graphics&, juce::Rectangle<float> area);
     void drawHover (juce::Graphics&, juce::Rectangle<float> area, float gain);
 

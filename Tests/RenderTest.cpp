@@ -793,6 +793,10 @@ int main (int argc, char* argv[])
         snapshot (*ed, "7_dense_theme" + juce::String (t));
     }
     ed->applyTheme (0);
+    proc.getUISettings().setProperty (UISettings::softFillKey, true, nullptr);   // the look Soft fill is for: a loud, busy signal
+    scope.refreshForTest();
+    snapshot (*ed, "7b_dense_soft_fill");
+    proc.getUISettings().setProperty (UISettings::softFillKey, false, nullptr);
     scope.setViewForTest (0.2, 0.1);
     scope.refreshForTest();
     snapshot (*ed, "8_dense_zoom");
@@ -842,8 +846,24 @@ int main (int argc, char* argv[])
         sv.refreshForTest();
         snapshot (*e2, "11_layers_custom_color");
 
+        // Soft fill: off by default, saved in the UI tree, see-through body + outline
+        check (! UISettings::flag (p2.getUISettings(), UISettings::softFillKey, false), "soft fill is off by default");
+        p2.getUISettings().setProperty (UISettings::opacityKey (0), 1.0, nullptr);
+        p2.getUISettings().setProperty (UISettings::softFillKey, true, nullptr);
+        sv.setViewForTest (0.0, 1.0);   // whole window: the envelope is what Soft fill changes
+        sv.refreshForTest();
+        snapshot (*e2, "11b_soft_fill");
+        {
+            juce::MemoryBlock mb;
+            p2.getStateInformation (mb);
+            SmartscopeAudioProcessor p3;
+            p3.setStateInformation (mb.getData(), (int) mb.getSize());
+            check (UISettings::flag (p3.getUISettings(), UISettings::softFillKey, false), "soft fill is saved with the project");
+        }
+
         e2->toggleSettings();
         snapshot (*e2, "12_settings");
+        p2.getUISettings().setProperty (UISettings::softFillKey, false, nullptr);
         e2->setSize (760, 360);
         snapshot (*e2, "13_settings_min");
         e2->toggleSettings();
