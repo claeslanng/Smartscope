@@ -452,12 +452,14 @@ void ScopeView::paint (juce::Graphics& g)
         if (holdActive && ! holdData.empty())
             drawTrace (g, holdData, trace, UISettings::holdColour (ui, t).withMultipliedAlpha (0.85f), gain, 1.6f, 0.0f);
 
+        const bool softFill = UISettings::flag (ui, UISettings::softFillKey, false);
+
         auto drawLayer = [&] (int layer)
         {
             if (! layerShown[layer] || layerData[layer].empty() || ! UISettings::layerVisible (ui, layer))
                 return;
             const auto colour = UISettings::layerColour (ui, layer, t).withMultipliedAlpha (UISettings::layerOpacity (ui, layer));
-            drawTrace (g, layerData[layer], trace, colour, gain, 1.6f, layer == 0 ? t.glow : 0.0f);
+            drawTrace (g, layerData[layer], trace, colour, gain, 1.6f, layer == 0 ? t.glow : 0.0f, softFill);
         };
 
         // By default the sidechain layers sit on top of the main input
@@ -695,7 +697,7 @@ void ScopeView::drawGrid (juce::Graphics& g, juce::Rectangle<float> trace, juce:
 }
 
 void ScopeView::drawTrace (juce::Graphics& g, const std::vector<float>& d, juce::Rectangle<float> area,
-                           juce::Colour colour, float gain, float lineWidth, float glow)
+                           juce::Colour colour, float gain, float lineWidth, float glow, bool softFill)
 {
     const int n = (int) d.size();
     if (n < 2 || area.getWidth() <= 0.0f)
@@ -711,7 +713,10 @@ void ScopeView::drawTrace (juce::Graphics& g, const std::vector<float>& d, juce:
     const double visS   = viewSpan * n;
 
     const float pixelScale = juce::jmax (1.0f, g.getInternalContext().getPhysicalPixelScaleFactor());
-    const int cols = juce::jmax (1, (int) std::ceil (area.getWidth() * pixelScale));
+    // Soft fill uses one column per 2 px: the outline then follows the waveform's peaks
+    // instead of hatching the whole shape, and the see-through body shows.
+    const int cols = juce::jmax (1, (int) std::ceil (softFill ? area.getWidth() * 0.5f
+                                                               : area.getWidth() * pixelScale));
     const double spc = visS / (double) cols;
 
     juce::Path p;
@@ -779,10 +784,23 @@ void ScopeView::drawTrace (juce::Graphics& g, const std::vector<float>& d, juce:
         g.strokePath (p, juce::PathStrokeType (lineWidth * 2.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
 
-    g.setColour (colour);
-    if (isEnvelope)
+    if (isEnvelope && softFill)
+    {
+        // Soft fill: a see-through body with a crisp outline in the full layer color, so
+        // the shape inside a busy (loud, compressed) signal stays readable.
+        g.setColour (colour.withMultipliedAlpha (UISettings::softFillAlpha));
         g.fillPath (p);
-    g.strokePath (p, stroke);
+        g.setColour (colour);
+        g.strokePath (p, juce::PathStrokeType (lineWidth * 0.75f, juce::PathStrokeType::curved,
+                                               juce::PathStrokeType::rounded));
+    }
+    else
+    {
+        g.setColour (colour);
+        if (isEnvelope)
+            g.fillPath (p);
+        g.strokePath (p, stroke);
+    }
 
     // Sample dots once samples are far apart
     if (! isEnvelope)

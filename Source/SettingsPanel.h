@@ -86,6 +86,7 @@ private:
     juce::ToggleButton cursorToggle  { "Play cursor" };
     juce::ToggleButton clipToggle    { "0 dB markers" };
     juce::ToggleButton mainTopToggle { "Main layer on top" };
+    juce::ToggleButton softFillToggle { "Soft fill" };
 
     juce::Rectangle<int> panelBounds, layersArea, rightArea;
     int rowTop = 0, rowHeight = 28;

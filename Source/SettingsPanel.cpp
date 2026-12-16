@@ -133,6 +133,7 @@ SettingsPanel::SettingsPanel (SmartscopeAudioProcessor& p) : proc (p)
     setupFlag (cursorToggle,  UISettings::showCursorKey, true,  "Show the play position line");
     setupFlag (clipToggle,    UISettings::showClipKey,   true,  "Red ticks where the signal goes above 0 dBFS");
     setupFlag (mainTopToggle, UISettings::mainOnTopKey,  false, "Draw the main input above the sidechain layers instead of below");
+    setupFlag (softFillToggle, UISettings::softFillKey,  false, "See-through waveform with a crisp outline, easier to read on loud, busy mixes");
 
     refresh();
     startTimer (500);
@@ -281,6 +282,7 @@ void SettingsPanel::refresh()
     cursorToggle.setToggleState  (UISettings::flag (tree, UISettings::showCursorKey, true),  juce::dontSendNotification);
     clipToggle.setToggleState    (UISettings::flag (tree, UISettings::showClipKey,   true),  juce::dontSendNotification);
     mainTopToggle.setToggleState (UISettings::flag (tree, UISettings::mainOnTopKey,  false), juce::dontSendNotification);
+    softFillToggle.setToggleState (UISettings::flag (tree, UISettings::softFillKey,  false), juce::dontSendNotification);
 
     repaint();
 }
@@ -423,7 +425,10 @@ void SettingsPanel::resized()
     // Right column
     auto r = rightArea;
     r.removeFromTop (18);
-    themeBox.setBounds (r.removeFromTop (26).withWidth (juce::jmin (180, r.getWidth())));
+    auto themeRow = r.removeFromTop (26);
+    themeBox.setBounds (themeRow.removeFromLeft (juce::jmin (180, themeRow.getWidth() / 2)));
+    themeRow.removeFromLeft (16);
+    softFillToggle.setBounds (themeRow);   // a look setting, so it sits next to the theme
     r.removeFromTop (12 + 18);
     auto row1 = r.removeFromTop (24);
     auto row2 = r.removeFromTop (24);

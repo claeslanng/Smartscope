@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Soft fill:** a new option next to the theme in Settings. The waveform gets a see-through fill with a crisp outline in the layer color, so you can see the shape inside a loud, busy mix instead of a solid block. Off by default and saved with the project.
+
 ## [1.2.0] - 2026-11-19
 
 ### Added
